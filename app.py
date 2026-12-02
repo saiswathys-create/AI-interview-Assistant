@@ -6,7 +6,12 @@ st.caption("created by Saiswathy")
 role=st.selectbox("job role",
                   ["Python developer","Java Developer","Data Analyst","full stack developer"])
 key = st.secrets["GROQ_API_KEY"].strip()
+import hashlib
 
+st.write(
+    "Key fingerprint:",
+    hashlib.sha256(key.encode()).hexdigest()[:10]
+)
 st.write("API key loaded:", bool(key))
 st.write("API key length:", len(key))
 client=Groq(api_key=key)
